@@ -1,7 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from config import MAX_TEXT_LENGTH
 
 class TextRequest(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=MAX_TEXT_LENGTH)
 
 class SentimentResult(BaseModel):
     sentiment: str
