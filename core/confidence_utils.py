@@ -1,11 +1,19 @@
 from config import DEFAULT_CONFIDENCE
 
+_CONFIDENCE_BY_SENTIMENT = {
+    "neutral": DEFAULT_CONFIDENCE,
+    "positive": 0.9,
+    "negative": 0.85,
+}
+
+
 def compute_confidence(sentiment: str) -> float:
-    """Compute confidence value based on sentiment strength."""
-    if sentiment == "neutral":
-        return DEFAULT_CONFIDENCE
-    elif sentiment == "positive":
-        return 0.9
-    elif sentiment == "negative":
-        return 0.85
-    return 0.5
+    """Compute confidence value based on sentiment strength.
+
+    Raises:
+        ValueError: if the sentiment label is unknown.
+    """
+    try:
+        return _CONFIDENCE_BY_SENTIMENT[sentiment]
+    except KeyError as exc:
+        raise ValueError(f"Unknown sentiment label: {sentiment!r}") from exc
